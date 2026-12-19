@@ -1,0 +1,30 @@
+{
+    "schemaVersion": 1,
+    "id": "${mod_id}",
+    "version": "${version}",
+    "name": "${mod_name}",
+    "description": "${description}",
+    "authors": [
+        "${mod_author}"
+    ],
+    "contact": {
+        "homepage": "",
+        "sources": "${sources}"
+    },
+    "license": "${license}",
+    "icon": "assets/${mod_id}/${mod_id}.png",
+    "environment": "*",
+    "accessWidener": "betterbiomeblend.accesswidener",
+    "entrypoints": {
+        "client": [
+            "fionathemortal.betterbiomeblend.fabric.BetterBiomeBlendFabric"
+        ]
+    },
+    "mixins": [],
+    "depends": {
+        "fabricloader": ">=${fabric_loader_version}",
+        "fabric-api": "*",
+        "minecraft": "${minecraft_compat}",
+        "java": ">=${java_version}"
+    }
+}

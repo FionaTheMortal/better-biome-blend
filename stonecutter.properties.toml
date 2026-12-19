@@ -1,0 +1,31 @@
+mod.id = "betterbiomeblend"
+mod.name = "Better Biome Blend"
+mod.version = "1.4.1"
+mod.author = "FionaTheMortal"
+mod.license = "LGPL"
+mod.description = "This mod increases the biome color blending radius and replaces the original blending algorithm with a more efficient one."
+mod.sources = "https://github.com/FionaTheMortal/better-biome-blend/"
+
+publish.modrinth_id = "Rs6c7WyL"
+publish.curseforge_id = "446253"
+
+loomx.loom_version = "1.19.7"
+
+["26.3"]
+mod.mc_releases = ["26.3"]
+java = 25
+variants = ["options/options-mixin", "video-screen/quality-options"]
+
+[fabric."26.3"]
+mod.mc_compat = "~26.3"
+deps.fabric_loader = "0.19.5"
+deps.fabric_api = "0.161.0+26.3"
+deps.sodium = "maven.modrinth:sodium:mc26.3-0.9.3-beta.1-fabric"
+sodium_variants = ["sodium-colors/level-color-cache", "sodium-ui/config-api"]
+
+[neoforge."26.3"]
+mod.mc_compat = "[26.3, 26.4)"
+deps.neoforge = "26.3.0.31-beta"
+deps.neoforge_loader = "[4,)"
+deps.sodium = "net.caffeinemc:sodium-neoforge-mod:0.9.3-beta.1+mc26.3"
+sodium_variants = ["sodium-colors/level-color-cache", "sodium-ui/config-api"]
