@@ -39,7 +39,12 @@ dependencies {
 
 neoForge {
     version = sc.properties["deps.neoforge"]
-    accessTransformers.from(rootProject.file("src/loader/neoforge/resources/META-INF/accesstransformer.cfg"))
+    accessTransformers.from(
+        sc.process(
+            rootProject.file("src/loader/neoforge/resources/META-INF/accesstransformer.cfg"),
+            "build/processed.accesstransformer.cfg"
+        )
+    )
 
     runs {
         register("client") {

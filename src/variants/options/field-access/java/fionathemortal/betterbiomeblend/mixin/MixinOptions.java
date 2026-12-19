@@ -1,0 +1,20 @@
+package fionathemortal.betterbiomeblend.mixin;
+
+import fionathemortal.betterbiomeblend.BetterBiomeBlendClient;
+import net.minecraft.client.Options;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@SuppressWarnings("unused")
+@Mixin(value = Options.class)
+public abstract class MixinOptions
+{
+    @Inject(method = "processOptions", at = @At("HEAD"))
+    private void
+    bbb$onProcessOptions(Options.FieldAccess fieldAccess, CallbackInfo info)
+    {
+        fieldAccess.process("betterBiomeBlendRadius", BetterBiomeBlendClient.betterBiomeBlendRadius);
+    }
+}

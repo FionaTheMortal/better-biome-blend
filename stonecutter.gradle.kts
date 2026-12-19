@@ -14,4 +14,10 @@ stonecutter parameters {
     constants {
         match(loader, "fabric", "neoforge")
     }
+
+    replacements {
+        string(current.parsed < "26.1") {
+            replace("accessWidener   v2  official", "accessWidener   v2  named")
+        }
+    }
 }

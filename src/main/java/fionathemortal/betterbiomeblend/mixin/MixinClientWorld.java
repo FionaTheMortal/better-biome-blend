@@ -64,8 +64,13 @@ public abstract class MixinClientWorld
 
         if (colorSource != null)
         {
+            //? if >=26.1 {
             int chunkX = chunkPos.x();
             int chunkZ = chunkPos.z();
+            //?} else {
+            /*int chunkX = chunkPos.x;
+            int chunkZ = chunkPos.z;
+            *///?}
 
             colorSource.invalidateChunk(chunkX, chunkZ);
         }

@@ -37,7 +37,10 @@ dependencies {
 }
 
 loom {
-    accessWidenerPath = rootProject.file("src/loader/fabric/resources/betterbiomeblend.accesswidener")
+    accessWidenerPath = sc.process(
+        rootProject.file("src/loader/fabric/resources/betterbiomeblend.accesswidener"),
+        "build/processed.accesswidener"
+    )
 
     runConfigs.all {
         runDirectory = rootProject.file("runs/$target")

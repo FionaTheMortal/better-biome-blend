@@ -14,7 +14,7 @@ loomx.loom_version = "1.19.7"
 ["26.3"]
 mod.mc_releases = ["26.3"]
 java = 25
-variants = ["options/options-mixin", "video-screen/quality-options"]
+variants = ["options/option-access", "video-screen/quality-options"]
 
 [fabric."26.3"]
 mod.mc_compat = "~26.3"
@@ -29,3 +29,60 @@ deps.neoforge = "26.3.0.31-beta"
 deps.neoforge_loader = "[4,)"
 deps.sodium = "net.caffeinemc:sodium-neoforge-mod:0.9.3-beta.1+mc26.3"
 sodium_variants = ["sodium-colors/level-color-cache", "sodium-ui/config-api"]
+
+["26.2"]
+mod.mc_releases = ["26.2"]
+java = 25
+variants = ["options/option-access", "video-screen/quality-options"]
+
+[fabric."26.2"]
+mod.mc_compat = "~26.2"
+deps.fabric_loader = "0.18.4"
+deps.fabric_api = "0.154.0+26.2"
+deps.sodium = "maven.modrinth:sodium:mc26.2-0.9.0-fabric"
+sodium_variants = ["sodium-colors/level-color-cache", "sodium-ui/config-builder"]
+
+[neoforge."26.2"]
+mod.mc_compat = "[26.2, 26.3)"
+deps.neoforge = "26.2.0.7-beta"
+deps.neoforge_loader = "[4,)"
+deps.sodium = "net.caffeinemc:sodium-neoforge-mod:0.9.0+mc26.2"
+sodium_variants = ["sodium-colors/level-color-cache", "sodium-ui/config-builder"]
+
+["26.1"]
+mod.mc_releases = ["26.1", "26.1.1", "26.1.2"]
+java = 25
+variants = ["options/field-access", "video-screen/quality-options"]
+
+[fabric."26.1"]
+mod.mc_compat = "~26.1"
+deps.fabric_loader = "0.18.4"
+deps.fabric_api = "0.144.0+26.1"
+deps.sodium = "maven.modrinth:sodium:mc26.1.1-0.8.9-fabric"
+sodium_variants = ["sodium-colors/level-color-cache", "sodium-ui/config-builder"]
+
+[neoforge."26.1"]
+mod.mc_compat = "[26.1, 26.2)"
+deps.neoforge = "26.1.0.1-beta"
+deps.neoforge_loader = "[4,)"
+deps.sodium = "net.caffeinemc:sodium-neoforge-mod:0.8.8+mc26.1"
+sodium_variants = ["sodium-colors/level-color-cache", "sodium-ui/config-builder"]
+
+["1.21.11"]
+mod.mc_releases = ["1.21.11"]
+java = 21
+variants = ["options/field-access", "video-screen/quality-options"]
+
+[fabric."1.21.11"]
+mod.mc_compat = "1.21.11"
+deps.fabric_loader = "0.19.1"
+deps.fabric_api = "0.141.3+1.21.11"
+deps.sodium = "maven.modrinth:sodium:mc1.21.11-0.8.3-fabric"
+sodium_variants = ["sodium-colors/level-color-cache", "sodium-ui/config-builder"]
+
+[neoforge."1.21.11"]
+mod.mc_compat = "[1.21.11, 1.22)"
+deps.neoforge = "21.11.3-beta"
+deps.neoforge_loader = "[4,)"
+deps.sodium = "net.caffeinemc:sodium-neoforge-mod:0.8.0+mc1.21.11"
+sodium_variants = ["sodium-colors/level-color-cache", "sodium-ui/config-builder"]

@@ -1,6 +1,6 @@
 package fionathemortal.betterbiomeblend.mixin;
 
-import fionathemortal.betterbiomeblend.BetterBiomeBlendOptions;
+import fionathemortal.betterbiomeblend.BetterBiomeBlendClient;
 import net.minecraft.client.OptionInstance;
 import net.minecraft.client.Options;
 import net.minecraft.client.gui.screens.Screen;
@@ -39,7 +39,7 @@ public abstract class MixinVideoSettingsScreen extends OptionsSubScreen
 
             if (option == options.biomeBlendRadius())
             {
-                original[index] = ((BetterBiomeBlendOptions) options).betterBiomeBlendRadius();
+                original[index] = BetterBiomeBlendClient.getBlendRadiusOption(options);
             }
         }
 
