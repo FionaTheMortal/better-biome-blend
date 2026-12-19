@@ -1,7 +1,7 @@
 package fionathemortal.betterbiomeblend.common.compat.sodium.mixin;
 
+import fionathemortal.betterbiomeblend.common.compat.sodium.LevelBiomeSliceGather;
 import fionathemortal.betterbiomeblend.common.compat.sodium.SodiumColorCache;
-import fionathemortal.betterbiomeblend.common.compat.sodium.SodiumColorGather;
 import net.caffeinemc.mods.sodium.client.world.biome.LevelBiomeSlice;
 import net.caffeinemc.mods.sodium.client.world.biome.LevelColorCache;
 import net.caffeinemc.mods.sodium.client.world.cloned.ChunkRenderContext;
@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value = LevelColorCache.class)
-public class MixinBiomeColorCache
+public class MixinLevelColorCache
 {
     @Shadow(remap = false)
     private LevelBiomeSlice biomeData;
@@ -33,7 +33,7 @@ public class MixinBiomeColorCache
         bbb$cache = new SodiumColorCache(
             (resolver, context) ->
             {
-                SodiumColorGather.gatherColors(biomeData, resolver, context);
+                LevelBiomeSliceGather.gatherColors(biomeData, resolver, context);
             });
     }
 

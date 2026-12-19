@@ -1,7 +1,7 @@
 {
   "required": false,
   "package": "fionathemortal.betterbiomeblend.common.compat.sodium.mixin",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "${mixin_compat_level}",
   "minVersion": "0.8",
   "refmap": "${mod_id}.refmap.json",
   "client": [],

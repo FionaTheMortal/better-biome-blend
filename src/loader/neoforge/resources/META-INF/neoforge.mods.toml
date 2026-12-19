@@ -14,6 +14,11 @@ iconFile = "${mod_id}.png"
 authors = "${mod_author}"
 description = '''${description}'''
 
+#? if =1.21.1 {
+#[modproperties.${mod_id}]
+#"sodium:config_api_user" = "fionathemortal.betterbiomeblend.common.compat.sodium.SodiumConfigEntryPoint"
+#?}
+
 #[[mixins]]
 
 [[dependencies.${mod_id}]]
