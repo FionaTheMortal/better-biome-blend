@@ -18,7 +18,6 @@ public class SodiumConfigEntryPoint implements ConfigEntryPoint
     registerConfigLate(ConfigBuilder builder)
     {
         builder.registerOwnModOptions()
-            .formatVersion(version -> "1.4.0")
             .addPage(builder.createOptionPage()
                 .setName(Component.translatable("bbb.sodium.general"))
                 .addOption(bbb$createBlendRadiusOption(builder)));

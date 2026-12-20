@@ -1,9 +1,6 @@
 package fionathemortal.betterbiomeblend.forge;
 
 import fionathemortal.betterbiomeblend.BetterBiomeBlend;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.IExtensionPoint;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
