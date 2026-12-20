@@ -4,6 +4,7 @@ import fionathemortal.betterbiomeblend.common.ColorConfig;
 import fionathemortal.betterbiomeblend.common.ColorGather;
 import fionathemortal.betterbiomeblend.common.ColorGenContext;
 import fionathemortal.betterbiomeblend.common.util.Array3i;
+import fionathemortal.betterbiomeblend.common.util.Color;
 import net.caffeinemc.mods.sodium.client.world.biome.LevelBiomeSlice;
 import net.minecraft.world.level.ColorResolver;
 import net.minecraft.world.level.biome.Biome;
@@ -20,7 +21,7 @@ public final class LevelBiomeSliceGather
     {
         Biome biome = source.getBiome(x, y, z).value();
 
-        int result = resolver.getColor(biome, x, z);
+        int result = Color.withFullAlpha(resolver.getColor(biome, x, z));
 
         return result;
     }

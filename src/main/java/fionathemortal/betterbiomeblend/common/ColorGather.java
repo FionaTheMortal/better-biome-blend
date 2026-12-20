@@ -41,7 +41,7 @@ public final class ColorGather
 
         if (biome != null)
         {
-            result = colorResolver.getColor(biome, posX, posZ);
+            result = Color.withFullAlpha(colorResolver.getColor(biome, posX, posZ));
         }
         else
         {

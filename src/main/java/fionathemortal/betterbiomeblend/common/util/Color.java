@@ -30,6 +30,14 @@ public final class Color
     }
 
     public static int
+    withFullAlpha(int color)
+    {
+        int result = color | (0xFF << 24);
+
+        return result;
+    }
+
+    public static int
     RGBAGetR(int color)
     {
         int result = (color >> 16) & 0xFF;
