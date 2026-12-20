@@ -1,6 +1,6 @@
 mod.id = "betterbiomeblend"
 mod.name = "Better Biome Blend"
-mod.version = "1.4.1"
+mod.version = "1.4.2"
 mod.author = "FionaTheMortal"
 mod.license = "LGPL"
 mod.description = "This mod increases the biome color blending radius and replaces the original blending algorithm with a more efficient one."
