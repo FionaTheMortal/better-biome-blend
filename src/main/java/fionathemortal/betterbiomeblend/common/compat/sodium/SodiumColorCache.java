@@ -5,7 +5,6 @@ import fionathemortal.betterbiomeblend.common.cache.Slice;
 import fionathemortal.betterbiomeblend.common.util.Array3i;
 import fionathemortal.betterbiomeblend.common.util.Util;
 import it.unimi.dsi.fastutil.objects.Reference2ReferenceOpenHashMap;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.ColorResolver;
 
 public final class SodiumColorCache
@@ -53,9 +52,9 @@ public final class SodiumColorCache
         int maxY = baseY + Util.CHUNK_SIZE + MARGIN;
         int maxZ = baseZ + Util.CHUNK_SIZE + MARGIN;
 
-        int clampedX = Mth.clamp(blockX, minX, maxX - 1);
-        int clampedY = Mth.clamp(blockY, minY, maxY - 1);
-        int clampedZ = Mth.clamp(blockZ, minZ, maxZ - 1);
+        int clampedX = Util.clamp(blockX, minX, maxX - 1);
+        int clampedY = Util.clamp(blockY, minY, maxY - 1);
+        int clampedZ = Util.clamp(blockZ, minZ, maxZ - 1);
 
         int relX = clampedX - minX;
         int relY = clampedY - minY;

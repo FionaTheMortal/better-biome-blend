@@ -11,6 +11,25 @@ publish.curseforge_id = "446253"
 
 loomx.loom_version = "1.19.7"
 
+["26.4"]
+mod.mc_releases = ["26.4", "26.4.1"]
+java = 25
+variants = ["options/option-access", "video-screen/quality-options"]
+
+[fabric."26.4"]
+mod.mc_compat = "~26.4"
+deps.fabric_loader = "0.20.1"
+deps.fabric_api = "0.169.4+26.4"
+deps.sodium = ["maven.modrinth:sodium:mc26.4-0.9.4-fabric"]
+sodium_variants = ["sodium-colors/level-color-cache", "sodium-ui/option-replacement"]
+
+[neoforge."26.4"]
+mod.mc_compat = "[26.4, 26.5)"
+deps.neoforge = "26.4.0.34-beta"
+deps.neoforge_loader = "[4,)"
+deps.sodium = ["net.caffeinemc:sodium-neoforge-mod:0.9.4+mc26.4"]
+sodium_variants = ["sodium-colors/level-color-cache", "sodium-ui/option-replacement"]
+
 ["26.3"]
 java = 25
 variants = ["options/option-access", "video-screen/quality-options"]

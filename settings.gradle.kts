@@ -20,6 +20,7 @@ stonecutter {
             for (loader in loaders) version("$minecraft-$loader", minecraft).buildscript("build.$loader.gradle.kts")
         }
 
+        target("26.4", "fabric", "neoforge")
         target("26.3", "fabric", "neoforge")
         target("26.2", "fabric", "neoforge")
         target("26.1", "fabric", "neoforge")

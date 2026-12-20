@@ -42,6 +42,14 @@ public class Util
     }
 
     public static int
+    clamp(int value, int min, int max)
+    {
+        int result = Math.min(Math.max(value, min), max);
+
+        return result;
+    }
+
+    public static int
     blockToChunk(int position)
     {
         return position >> CHUNK_SIZE_LOG_2;
