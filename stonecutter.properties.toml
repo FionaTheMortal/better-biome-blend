@@ -137,3 +137,37 @@ deps.forge = "47.2.30"
 deps.forge_loader = "[47,)"
 deps.sodium = ["maven.modrinth:embeddium:0.3.31+mc1.20.1"]
 sodium_variants = ["sodium-colors/biome-color-cache", "sodium-ui/game-option-pages"]
+
+["1.19.4"]
+java = 17
+variants = ["options/field-access", "video-screen/add-big"]
+
+[fabric."1.19.4"]
+mod.mc_compat = "1.19.4"
+deps.fabric_loader = "0.14.23"
+deps.fabric_api = "0.87.1+1.19.4"
+deps.sodium = ["maven.modrinth:sodium:mc1.19.4-0.4.10"]
+sodium_variants = ["sodium-colors/block-color-cache", "sodium-ui/game-option-pages"]
+
+[forge."1.19.4"]
+mod.mc_compat = "[1.19.4, 1.19.5)"
+deps.forge = "45.2.4"
+deps.forge_loader = "[45,)"
+
+["1.19.2"]
+java = 17
+variants = ["options/field-access", "video-screen/add-big"]
+
+[fabric."1.19.2"]
+mod.mc_compat = "1.19.2"
+deps.fabric_loader = "0.14.23"
+deps.fabric_api = "0.76.1+1.19.2"
+deps.sodium = ["maven.modrinth:sodium:mc1.19.2-0.4.4"]
+sodium_variants = ["sodium-colors/block-color-cache", "sodium-ui/game-option-pages"]
+
+[forge."1.19.2"]
+mod.mc_compat = "[1.19.2, 1.19.3)"
+deps.forge = "43.3.2"
+deps.forge_loader = "[41,)"
+deps.sodium = ["maven.modrinth:embeddium:0.3.18.1+mc1.19.2"]
+sodium_variants = ["sodium-colors/biome-color-cache", "sodium-ui/game-option-pages"]
