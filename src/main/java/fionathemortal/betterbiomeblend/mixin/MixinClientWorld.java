@@ -2,6 +2,7 @@ package fionathemortal.betterbiomeblend.mixin;
 
 import fionathemortal.betterbiomeblend.common.*;
 import fionathemortal.betterbiomeblend.common.cache.LocalCache;
+import fionathemortal.betterbiomeblend.common.cache.LocalCacheList;
 import fionathemortal.betterbiomeblend.common.cache.Slice;
 import fionathemortal.betterbiomeblend.common.util.Util;
 import it.unimi.dsi.fastutil.objects.Object2ObjectArrayMap;
@@ -25,6 +26,9 @@ public abstract class MixinClientWorld
     private Object2ObjectArrayMap<ColorResolver, BlockTintCache> tintCaches;
 
     @Unique
+    private LocalCacheList bbb$localCaches;
+
+    @Unique
     private ThreadLocal<LocalCache> bbb$threadLocalCache;
 
     @Unique
@@ -39,7 +43,9 @@ public abstract class MixinClientWorld
     {
         bbb$initLock = new ReentrantLock();
 
-        bbb$threadLocalCache = ThreadLocal.withInitial(LocalCache::new);
+        bbb$localCaches = new LocalCacheList();
+
+        bbb$threadLocalCache = ThreadLocal.withInitial(bbb$localCaches::newLocalCache);
     }
 
     @Inject(method = "clearTintCaches", at = @At("HEAD"))
@@ -92,7 +98,7 @@ public abstract class MixinClientWorld
             {
                 ColorConfig config = ColorConfig.getCurrentConfig();
 
-                result = new ColorSource(config, (ClientLevel)(Object)this);
+                result = new ColorSource(config, (ClientLevel)(Object)this, bbb$localCaches);
 
                 this.bbb$colorSource = result;
             }

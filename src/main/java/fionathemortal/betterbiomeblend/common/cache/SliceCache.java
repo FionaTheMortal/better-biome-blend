@@ -1,7 +1,9 @@
 package fionathemortal.betterbiomeblend.common.cache;
 
 import fionathemortal.betterbiomeblend.common.ColorConfig;
+import fionathemortal.betterbiomeblend.common.util.Array3i;
 import fionathemortal.betterbiomeblend.common.util.Util;
+import it.unimi.dsi.fastutil.HashCommon;
 import it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 
@@ -12,30 +14,38 @@ public final class SliceCache
 {
     public static final long INVALID_KEY = -1;
 
-    private static final int KEY_X_POS_BITS      = 23;
-    private static final int KEY_Z_POS_BITS      = 23;
-    private static final int KEY_Y_POS_BITS      = 7;
+    private static final int KEY_X_POS_BITS      = 22;
+    private static final int KEY_Z_POS_BITS      = 22;
+    private static final int KEY_Y_POS_BITS      = 8;
     private static final int KEY_H_POS_BITS      = KEY_X_POS_BITS + KEY_Z_POS_BITS;
     private static final int KEY_POS_BITS        = KEY_H_POS_BITS + KEY_Y_POS_BITS;
     private static final int KEY_COLOR_TYPE_BITS = Long.SIZE - KEY_POS_BITS;
 
+    private static final int INVALIDATION_TICK_COUNT_LOG2 = 12;
+    private static final int INVALIDATION_TICK_MASK       = Util.lowerBitMask32(INVALIDATION_TICK_COUNT_LOG2);
+
     public final ColorConfig colorConfig;
     public final CacheConfig cacheConfig;
 
-    private final ReentrantLock                       lock             = new ReentrantLock();
+    private final ReentrantLock                       lock              = new ReentrantLock();
     private final Long2ObjectLinkedOpenHashMap<Slice> blockSliceHash;
     private final Long2ObjectLinkedOpenHashMap<Slice> solidSliceHash;
-    private final Stack<Slice>                        freeBlockSlices  = new Stack<>();
-    private final Stack<Slice>                        freeSolidSlices  = new Stack<>();
-    private final Long2ObjectOpenHashMap<Slice>       invalidationHash = new Long2ObjectOpenHashMap<>();
+    private final Stack<Slice>                        freeBlockSlices   = new Stack<>();
+    private final Stack<Slice>                        freeSolidSlices   = new Stack<>();
+    private final Long2ObjectOpenHashMap<Slice>       invalidationHash  = new Long2ObjectOpenHashMap<>();
+    private final long[]                              invalidationTicks = new long[1 << INVALIDATION_TICK_COUNT_LOG2];
+    private final LocalCacheList                      localCaches;
 
-    private long genTick = 0;
+    private volatile long genTick = 0;
+
+    private boolean destroyed = false;
 
     public
-    SliceCache(ColorConfig colorConfig, CacheConfig cacheConfig, int blockSliceCount, int solidSliceCount)
+    SliceCache(ColorConfig colorConfig, CacheConfig cacheConfig, int blockSliceCount, int solidSliceCount, LocalCacheList localCaches)
     {
         this.colorConfig = colorConfig;
         this.cacheConfig = cacheConfig;
+        this.localCaches = localCaches;
 
         this.blockSliceHash = new Long2ObjectLinkedOpenHashMap<>(blockSliceCount);
         this.solidSliceHash = new Long2ObjectLinkedOpenHashMap<>(solidSliceCount);
@@ -75,6 +85,15 @@ public final class SliceCache
     getInvalidationKey(long key)
     {
         long result = Util.lowerBits(key, KEY_H_POS_BITS);
+
+        return result;
+    }
+
+    private static int
+    getInvalidationTickIndex(long invalidationKey)
+    {
+        long hash   = HashCommon.mix(invalidationKey);
+        int  result = (int)hash & INVALIDATION_TICK_MASK;
 
         return result;
     }
@@ -121,6 +140,48 @@ public final class SliceCache
         lock.unlock();
 
         return result;
+    }
+
+    public void
+    putSamples(
+        Slice slice,
+        long  ticket,
+        int[] samples,
+        int   samplesArrayDimX,
+        int   samplesArrayDimY,
+        int   samplesMinX,
+        int   samplesMinY,
+        int   samplesMinZ,
+        int   sliceMinX,
+        int   sliceMinY,
+        int   sliceMinZ,
+        int   dimX,
+        int   dimY,
+        int   dimZ)
+    {
+        lock.lock();
+
+        if (!lockedIsStale(slice.getInvalidationKey(), ticket))
+        {
+            Array3i.copy(
+                samples,
+                samplesArrayDimX,
+                samplesArrayDimY,
+                samplesMinX,
+                samplesMinY,
+                samplesMinZ,
+                slice.blockColors,
+                cacheConfig.sliceSize,
+                cacheConfig.sliceSize,
+                sliceMinX,
+                sliceMinY,
+                sliceMinZ,
+                dimX,
+                dimY,
+                dimZ);
+        }
+
+        lock.unlock();
     }
 
     public void
@@ -181,6 +242,7 @@ public final class SliceCache
 
         for (Slice slice : blockSliceHash.values())
         {
+            slice.linkRemove();
             slice.markAsInvalid();
 
             lockedReleaseSlice(slice);
@@ -188,10 +250,17 @@ public final class SliceCache
 
         for (Slice slice : solidSliceHash.values())
         {
+            slice.linkRemove();
             slice.markAsInvalid();
 
             lockedReleaseSlice(slice);
         }
+
+        blockSliceHash.clear();
+        solidSliceHash.clear();
+        invalidationHash.clear();
+
+        this.destroyed = true;
 
         lock.unlock();
     }
@@ -200,6 +269,16 @@ public final class SliceCache
     getGenTick()
     {
         return this.genTick;
+    }
+
+    private boolean
+    lockedIsStale(long invalidationKey, long ticket)
+    {
+        int index = getInvalidationTickIndex(invalidationKey);
+
+        boolean result = (invalidationTicks[index] > ticket);
+
+        return result;
     }
 
     private void
@@ -308,7 +387,7 @@ public final class SliceCache
 
         lock.lock();
 
-        ++this.genTick;
+        long tick = this.genTick + 1;
 
         for (int sliceZ = sliceMinZ;
              sliceZ < sliceMaxZ;
@@ -318,6 +397,10 @@ public final class SliceCache
                  sliceX < sliceMaxX;
                  ++sliceX)
             {
+                long invalidationKey = getInvalidationKey(sliceX, sliceZ);
+
+                invalidationTicks[getInvalidationTickIndex(invalidationKey)] = tick;
+
                 if (invalidateSlices)
                 {
                     lockedInvalidateSlices(sliceX, sliceZ);
@@ -328,6 +411,8 @@ public final class SliceCache
                 }
             }
         }
+
+        this.genTick = tick;
 
         lock.unlock();
     }
@@ -401,6 +486,26 @@ public final class SliceCache
         if (refCount == 0)
         {
             lockedAddToFreeList(slice);
+        }
+    }
+
+    void
+    lockedReleaseLocalSlices(LocalCache localCache)
+    {
+        Slice[] slices = localCache.slices;
+
+        for (int colorType = 0;
+             colorType < slices.length;
+             ++colorType)
+        {
+            Slice slice = slices[colorType];
+
+            if (ownsSlice(slice))
+            {
+                lockedReleaseSlice(slice);
+            }
+
+            slices[colorType] = LocalCache.SENTINEL;
         }
     }
 
@@ -506,9 +611,10 @@ public final class SliceCache
 
         slice.ticket = ticket;
 
-        Slice storedSlice = lockedGetSlice(slice.key);
+        Slice   storedSlice = lockedGetSlice(slice.key);
+        boolean isStale     = destroyed || lockedIsStale(slice.getInvalidationKey(), ticket);
 
-        if (storedSlice == null || storedSlice.ticket < slice.ticket)
+        if (!isStale && (storedSlice == null || storedSlice.ticket < slice.ticket))
         {
             if (storedSlice != null)
             {
@@ -521,13 +627,19 @@ public final class SliceCache
 
             result = slice;
         }
-        else
+        else if (storedSlice != null)
         {
             slice.markAsInvalid();
 
             lockedReleaseSlice(slice);
 
             result = storedSlice;
+        }
+        else
+        {
+            slice.markAsInvalid();
+
+            result = slice;
         }
 
         return result;
@@ -584,6 +696,20 @@ public final class SliceCache
         else
         {
             result = lockedEvictLRUSlice(hash);
+
+            if (result == null && localCaches != null && !destroyed)
+            {
+                localCaches.lockedReleaseDeadThreadSlices(this);
+
+                if (!freeList.empty())
+                {
+                    result = freeList.pop();
+                }
+                else
+                {
+                    result = lockedEvictLRUSlice(hash);
+                }
+            }
         }
 
         result.markAsInvalid();

@@ -75,7 +75,7 @@ public abstract class MixinClientLevel implements SourceCacheProvider
             {
                 ColorConfig config = BlockColorCacheConfig.getCurrentConfig();
 
-                result = new SliceCache(config, config.getSourceConfig(), 512, 0);
+                result = new SliceCache(config, config.getSourceConfig(), 512, 0, null);
 
                 bbb$sodium$sourceCache = result;
             }

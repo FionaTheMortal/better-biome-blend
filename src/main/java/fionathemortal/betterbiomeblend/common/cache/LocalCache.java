@@ -12,13 +12,17 @@ public final class LocalCache
 {
     public static final Slice SENTINEL = new Slice(null, 0, 0, true);
 
+    public final Thread owner;
+
     public ColorResolver lastColorResolver = null;
     public int           lastColorType     = 0;
     public Slice[]       slices            = new Slice[3];
 
     public
-    LocalCache()
+    LocalCache(Thread owner)
     {
+        this.owner = owner;
+
         Arrays.fill(slices, SENTINEL);
     }
 

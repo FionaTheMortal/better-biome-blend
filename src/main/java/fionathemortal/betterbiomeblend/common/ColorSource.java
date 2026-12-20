@@ -1,5 +1,6 @@
 package fionathemortal.betterbiomeblend.common;
 
+import fionathemortal.betterbiomeblend.common.cache.LocalCacheList;
 import fionathemortal.betterbiomeblend.common.cache.Slice;
 import fionathemortal.betterbiomeblend.common.cache.SliceCache;
 import fionathemortal.betterbiomeblend.common.util.Util;
@@ -15,13 +16,13 @@ public final class ColorSource
     private final SliceCache sourceCache;
 
     public
-    ColorSource(ColorConfig config, ClientLevel parent)
+    ColorSource(ColorConfig config, ClientLevel parent, LocalCacheList localCaches)
     {
         this.config = config;
         this.parent = parent;
 
-        resultCache = new SliceCache(config, config.getResultConfig(), 512, 1024);
-        sourceCache = new SliceCache(config, config.getSourceConfig(), 512, 0);
+        resultCache = new SliceCache(config, config.getResultConfig(), 512, 1024, localCaches);
+        sourceCache = new SliceCache(config, config.getSourceConfig(), 512, 0, null);
     }
 
     public Slice

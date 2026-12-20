@@ -101,7 +101,7 @@ public final class Slice
         {
             int index = Array3i.getArrayIndex(dimH, dimV, x, y, z);
 
-            blockColors[index] = 0;
+            blockColors[index] = color;
         }
     }
 

@@ -207,10 +207,6 @@ public final class ColorGenContext
         {
             result = true;
         }
-        else
-        {
-            int i = 0;
-        }
 
         return result;
     }

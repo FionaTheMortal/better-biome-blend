@@ -66,6 +66,8 @@ public final class ColorGather
         Level           world,
         ColorResolver   resolver,
         ColorGenContext context,
+        SliceCache      cache,
+        long            ticket,
         Slice           slice,
         int             sliceX,
         int             sliceY,
@@ -102,6 +104,8 @@ public final class ColorGather
         int sampleCountZ = sampleMaxZ - sampleMinZ;
 
         BlockPos.MutableBlockPos blockPos = new BlockPos.MutableBlockPos();
+
+        boolean gatheredSamples = false;
 
         for (int z = 0;
              z < sampleCountZ;
@@ -149,12 +153,31 @@ public final class ColorGather
 
                         cachedColor = getColorForBlock(world, blockPos, blockX, blockZ, resolver);
 
-                        slice.blockColors[sliceIndex] = cachedColor;
+                        gatheredSamples = true;
                     }
 
                     context.setColorSample(cachedColor, blendIndex);
                 }
             }
+        }
+
+        if (gatheredSamples)
+        {
+            cache.putSamples(
+                slice,
+                ticket,
+                context.samples,
+                context.sampleCountX,
+                context.sampleCountY,
+                blendMinX,
+                blendMinY,
+                blendMinZ,
+                sliceMinX,
+                sliceMinY,
+                sliceMinZ,
+                sampleCountX,
+                sampleCountY,
+                sampleCountZ);
         }
     }
 
@@ -166,6 +189,8 @@ public final class ColorGather
         SliceCache      cache,
         ColorGenContext context)
     {
+        long ticket = cache.getGenTick();
+
         for (int sliceZ = context.sliceMinZ;
              sliceZ < context.sliceMaxZ;
              ++sliceZ)
@@ -190,6 +215,8 @@ public final class ColorGather
                         world,
                         colorResolver,
                         context,
+                        cache,
+                        ticket,
                         slice,
                         sliceX,
                         sliceY,
