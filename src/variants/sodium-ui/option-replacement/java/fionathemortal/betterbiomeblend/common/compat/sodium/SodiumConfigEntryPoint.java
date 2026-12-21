@@ -8,9 +8,13 @@ import net.caffeinemc.mods.sodium.api.config.option.OptionImpact;
 import net.caffeinemc.mods.sodium.api.config.structure.ConfigBuilder;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+//? if >=1.21.11 {
 import net.minecraft.resources.Identifier;
+//?} else {
+/*import net.minecraft.resources.ResourceLocation;
+*///?}
 
-//? if neoforge
+//? if neoforge && >=1.21.11
 /*@net.caffeinemc.mods.sodium.api.config.ConfigEntryPointForge("betterbiomeblend")*/
 public final class SodiumConfigEntryPoint implements ConfigEntryPoint
 {
@@ -34,7 +38,11 @@ public final class SodiumConfigEntryPoint implements ConfigEntryPoint
     @Override
     public void registerConfigLate(ConfigBuilder builder)
     {
+        //? if >=1.21.11 {
         Identifier optionId = Identifier.parse("sodium:quality.biome_blend");
+        //?} else {
+        /*ResourceLocation optionId = ResourceLocation.parse("sodium:quality.biome_blend");
+        *///?}
         builder.registerOwnModOptions().registerOptionReplacement(optionId,
             builder.createIntegerOption(optionId)
                 .setStorageHandler(() -> Minecraft.getInstance().options.save())
